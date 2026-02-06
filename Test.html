@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>My App</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Inline manifest (base64) -->
+  <link rel="manifest"
+    href='data:application/json,{
+      "name":"My App",
+      "short_name":"App",
+      "start_url":".",
+      "display":"standalone",
+      "background_color":"#ffffff",
+      "theme_color":"#000000"
+    }'>
+</head>
+
+<body>
+  <h1>Hello App</h1>
+  <button onclick="alert('Works')">Click</button>
+
+  <script>
+    // minimal service worker inline (optional)
+    if ("serviceWorker" in navigator) {
+      const blob = new Blob([`
+        self.addEventListener('install', e => self.skipWaiting());
+      `], { type: "text/javascript" });
+
+      navigator.serviceWorker.register(URL.createObjectURL(blob));
+    }
+  </script>
+</body>
+</html>
